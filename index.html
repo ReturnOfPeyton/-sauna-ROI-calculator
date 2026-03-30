@@ -47,6 +47,38 @@ body {
   margin: 0 auto;
 }
 
+/* Tabs */
+.tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 28px;
+  background: #EDE8E3;
+  border-radius: 10px;
+  padding: 4px;
+}
+.tab-btn {
+  flex: 1;
+  padding: 12px 16px;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  background: transparent;
+  color: #6B6560;
+  transition: all 0.2s;
+}
+.tab-btn:hover {
+  color: #2D2A26;
+}
+.tab-btn.active {
+  background: #E8581A;
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(232,88,26,0.3);
+}
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
 /* Sauna price input */
 .sauna-price-section {
   background: #E8581A;
@@ -188,7 +220,7 @@ body {
   color: #9B9490;
   pointer-events: none;
 }
-.input-group input {
+.input-group input[type="number"] {
   width: 100%;
   padding: 8px 10px 8px 10px;
   border: 1.5px solid #EDE8E3;
@@ -199,7 +231,7 @@ body {
   outline: none;
   transition: border-color 0.15s;
 }
-.input-group input:focus {
+.input-group input[type="number"]:focus {
   border-color: #E8581A;
 }
 .input-group input.has-prefix {
@@ -246,6 +278,12 @@ body {
   font-weight: 700;
   color: #fff;
 }
+.result-card .card-note {
+  font-size: 11px;
+  color: rgba(255,255,255,0.45);
+  margin-top: 6px;
+  line-height: 1.3;
+}
 .result-card.highlight {
   background: #E8581A;
   border-color: #E8581A;
@@ -253,10 +291,138 @@ body {
 .result-card.highlight .label {
   color: rgba(255,255,255,0.85);
 }
+.result-card.highlight .card-note {
+  color: rgba(255,255,255,0.7);
+}
 .breakeven-note {
   text-align: center;
   font-size: 13px;
   color: rgba(255,255,255,0.5);
+}
+
+/* Tab 2 — TCO specific */
+.tco-inputs {
+  background: #fff;
+  border: 1px solid #EDE8E3;
+  border-radius: 12px;
+  padding: 20px 20px 24px;
+  margin-bottom: 24px;
+}
+.tco-inputs h3 {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 16px;
+  color: #2D2A26;
+}
+.tco-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: flex-end;
+}
+.tco-row .input-group {
+  flex: 1 1 180px;
+}
+.slider-group {
+  flex: 1 1 260px !important;
+}
+.slider-group .slider-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.slider-group .slider-val {
+  font-size: 14px;
+  font-weight: 700;
+  color: #E8581A;
+}
+.slider-group input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 3px;
+  background: #EDE8E3;
+  outline: none;
+  margin-top: 8px;
+}
+.slider-group input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #E8581A;
+  cursor: pointer;
+  border: 3px solid #fff;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+}
+.slider-group input[type="range"]::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #E8581A;
+  cursor: pointer;
+  border: 3px solid #fff;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+}
+.tco-monthly-note {
+  font-size: 12px;
+  color: #9B9490;
+  margin-top: 4px;
+}
+
+/* Comparison table */
+.comparison {
+  margin-top: 24px;
+}
+.comparison h3 {
+  font-size: 17px;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 16px;
+  color: #fff;
+}
+.comparison-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.comparison-table th,
+.comparison-table td {
+  padding: 12px 16px;
+  text-align: left;
+  font-size: 14px;
+}
+.comparison-table thead th {
+  background: rgba(255,255,255,0.12);
+  color: rgba(255,255,255,0.7);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.comparison-table tbody tr {
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.comparison-table tbody td {
+  color: rgba(255,255,255,0.85);
+  background: rgba(255,255,255,0.04);
+}
+.comparison-table tbody tr:last-child td {
+  border-bottom: none;
+}
+.comparison-table .highlight-row td {
+  background: #E8581A;
+  color: #fff;
+  font-weight: 700;
+}
+.comparison-table .cost-col {
+  text-align: right;
+  font-weight: 600;
+  white-space: nowrap;
 }
 
 /* Print button */
@@ -287,11 +453,20 @@ body {
   body { background: #fff; }
   .container { padding: 0; }
   .print-section { display: none; }
+  .tabs { display: none; }
+  .tab-panel { display: none !important; }
+  .tab-panel.active { display: block !important; }
   .sauna-price-section { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .results { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .result-card.highlight { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .result-card { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .section-title .icon { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .line-item { break-inside: avoid; }
+  .comparison-table { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .comparison-table .highlight-row td { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .comparison-table thead th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .comparison-table tbody td { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .tab-btn { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
 
 /* Mobile tweaks */
@@ -300,6 +475,8 @@ body {
   .sauna-price-section .input-wrap { flex: 1 1 auto; }
   .results-grid { grid-template-columns: 1fr 1fr; }
   .result-card .value { font-size: 22px; }
+  .tco-row { flex-direction: column; }
+  .comparison-table th, .comparison-table td { padding: 10px 12px; font-size: 13px; }
 }
 </style>
 </head>
@@ -312,73 +489,206 @@ body {
     <p>See how much you currently spend on things an infrared sauna can replace or reduce — and how fast it pays for itself.</p>
   </div>
 
-  <div class="sauna-price-section">
-    <label for="saunaPrice">Your Sauna Investment</label>
-    <div class="input-wrap">
-      <span class="dollar">$</span>
-      <input type="number" id="saunaPrice" value="0" min="0" step="1" oninput="calculate()">
+  <!-- Tabs -->
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('roi')">ROI Calculator</button>
+    <button class="tab-btn" onclick="switchTab('tco')">Cost Per Session</button>
+  </div>
+
+  <!-- Tab 1: ROI Calculator -->
+  <div class="tab-panel active" id="tab-roi">
+    <div class="sauna-price-section">
+      <label for="saunaPrice">Your Sauna Investment</label>
+      <div class="input-wrap">
+        <span class="dollar">$</span>
+        <input type="number" id="saunaPrice" value="0" min="0" step="1" oninput="onPriceChange('saunaPrice')">
+      </div>
+    </div>
+
+    <div id="sections"></div>
+
+    <div class="results">
+      <h2>Your Savings Potential</h2>
+      <div class="results-grid">
+        <div class="result-card">
+          <div class="label">Monthly Savings</div>
+          <div class="value" id="resMonthly">$0</div>
+        </div>
+        <div class="result-card">
+          <div class="label">Annual Savings</div>
+          <div class="value" id="resAnnual">$0</div>
+        </div>
+        <div class="result-card">
+          <div class="label">5-Year Savings</div>
+          <div class="value" id="res5Year">$0</div>
+        </div>
+        <div class="result-card highlight">
+          <div class="label">Pays for Itself In</div>
+          <div class="value" id="resBreakeven">—</div>
+        </div>
+      </div>
+      <div class="breakeven-note">Break-even is calculated by dividing your sauna price by your total monthly savings.</div>
+    </div>
+
+    <div class="print-section">
+      <button class="print-btn" onclick="window.print()">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        Print / Save as PDF
+      </button>
     </div>
   </div>
 
-  <div id="sections"></div>
-
-  <div class="results">
-    <h2>Your Savings Potential</h2>
-    <div class="results-grid">
-      <div class="result-card">
-        <div class="label">Monthly Savings</div>
-        <div class="value" id="resMonthly">$0</div>
-      </div>
-      <div class="result-card">
-        <div class="label">Annual Savings</div>
-        <div class="value" id="resAnnual">$0</div>
-      </div>
-      <div class="result-card">
-        <div class="label">5-Year Savings</div>
-        <div class="value" id="res5Year">$0</div>
-      </div>
-      <div class="result-card highlight">
-        <div class="label">Pays for Itself In</div>
-        <div class="value" id="resBreakeven">—</div>
+  <!-- Tab 2: Cost Per Session -->
+  <div class="tab-panel" id="tab-tco">
+    <div class="sauna-price-section">
+      <label for="tcoPurchasePrice">Your Sauna Investment</label>
+      <div class="input-wrap">
+        <span class="dollar">$</span>
+        <input type="number" id="tcoPurchasePrice" value="0" min="0" step="1" oninput="onPriceChange('tcoPurchasePrice')">
       </div>
     </div>
-    <div class="breakeven-note">Break-even is calculated by dividing your sauna price by your total monthly savings.</div>
-  </div>
 
-  <div class="print-section">
-    <button class="print-btn" onclick="window.print()">
-      <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-      Print / Save as PDF
-    </button>
+    <div class="tco-inputs">
+      <h3>Usage &amp; Operating Cost</h3>
+      <div class="tco-row">
+        <div class="input-group slider-group">
+          <label>
+            <span class="slider-header">
+              <span>Sessions per Week</span>
+              <span class="slider-val" id="sessionsLabel">4 sessions/week</span>
+            </span>
+          </label>
+          <input type="range" id="tcoSessions" min="1" max="7" value="4" oninput="updateTCO()">
+          <div class="tco-monthly-note" id="sessionsMonthly">≈ 17 sessions/month</div>
+        </div>
+        <div class="input-group">
+          <label>Monthly Electricity Cost</label>
+          <div class="field">
+            <span class="prefix">$</span>
+            <input class="has-prefix" type="number" id="tcoElectricity" value="10" min="0" step="1" oninput="updateTCO()">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="results">
+      <h2>Your Cost Per Session</h2>
+      <div class="results-grid">
+        <div class="result-card">
+          <div class="label">5-Year Cost / Session</div>
+          <div class="value" id="tcoCps5">—</div>
+          <div class="card-note">Purchase + electricity over 5 years</div>
+        </div>
+        <div class="result-card">
+          <div class="label">10-Year Cost / Session</div>
+          <div class="value" id="tcoCps10">—</div>
+          <div class="card-note">Your sauna lasts — cost keeps dropping</div>
+        </div>
+        <div class="result-card">
+          <div class="label">20-Year Cost / Session</div>
+          <div class="value" id="tcoCps20">—</div>
+          <div class="card-note">Long-term ownership at its best</div>
+        </div>
+        <div class="result-card highlight">
+          <div class="label">Cost Per Day</div>
+          <div class="value" id="tcoCpd">—</div>
+          <div class="card-note">Daily cost of ownership over 10 years</div>
+        </div>
+      </div>
+
+      <div class="comparison">
+        <h3>How Your Cost Compares</h3>
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th>Service</th>
+              <th class="cost-col">Typical Cost</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="highlight-row">
+              <td>Your Sunlighten Session <span style="font-size:11px;opacity:0.85">(10-yr)</span></td>
+              <td class="cost-col" id="tcoCompareYou">—</td>
+            </tr>
+            <tr>
+              <td>Sauna Studio Session</td>
+              <td class="cost-col">$40 – $75</td>
+            </tr>
+            <tr>
+              <td>Massage Therapy</td>
+              <td class="cost-col">$80 – $120</td>
+            </tr>
+            <tr>
+              <td>Cryotherapy</td>
+              <td class="cost-col">$40 – $60</td>
+            </tr>
+            <tr>
+              <td>IV Drip Therapy</td>
+              <td class="cost-col">$150 – $300</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="print-section">
+      <button class="print-btn" onclick="window.print()">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        Print / Save as PDF
+      </button>
+    </div>
   </div>
 </div>
 
 <script>
+/* ---- Tab switching ---- */
+function switchTab(id) {
+  document.querySelectorAll('.tab-btn').forEach(function(btn, i) {
+    btn.classList.toggle('active', (id === 'roi' && i === 0) || (id === 'tco' && i === 1));
+  });
+  document.getElementById('tab-roi').classList.toggle('active', id === 'roi');
+  document.getElementById('tab-tco').classList.toggle('active', id === 'tco');
+  if (id === 'tco') updateTCO();
+}
+
+/* ---- Sync sauna price between tabs ---- */
+function onPriceChange(sourceId) {
+  var val = document.getElementById(sourceId).value;
+  if (sourceId === 'saunaPrice') {
+    document.getElementById('tcoPurchasePrice').value = val;
+  } else {
+    document.getElementById('saunaPrice').value = val;
+  }
+  calculate();
+  updateTCO();
+}
+
+/* ---- ROI Calculator (Tab 1) ---- */
 var DATA = [
   {
     section: "Recovery & Bodywork",
-    icon: "💪",
+    icon: "\uD83D\uDCAA",
     items: [
       { id: "spa",        name: "Sauna / Spa Studio Membership",  note: "Replace studio visits with daily at-home infrared sessions.", flat: true },
       { id: "massage",    name: "Massage Therapy Sessions",       note: "Infrared heat relaxes muscles and relieves tension similarly to massage." },
-      { id: "cryo",       name: "Cryotherapy Sessions",           note: "Infrared saunas aid recovery and reduce inflammation — a warm alternative to cryo." },
+      { id: "cryo",       name: "Cryotherapy Sessions",           note: "Infrared saunas aid recovery and reduce inflammation \u2014 a warm alternative to cryo." },
       { id: "pt",         name: "Physical Therapy Copays",        note: "Heat therapy supports rehabilitation and can reduce the frequency of PT visits." },
       { id: "chiro",      name: "Chiropractor Visits",            note: "Regular infrared use loosens tight muscles, potentially reducing chiro frequency." }
     ]
   },
   {
     section: "Aesthetics",
-    icon: "✨",
+    icon: "\u2728",
     items: [
       { id: "iv",         name: "IV Drip Therapy / NAD+ Sessions",  note: "Infrared heat boosts circulation and supports natural detoxification." },
       { id: "led",        name: "LED Light Therapy Facials",        note: "Near-infrared wavelengths stimulate collagen production and skin rejuvenation." },
       { id: "micro",      name: "Microneedling Sessions",           note: "Improved circulation from infrared can complement skin renewal goals." },
-      { id: "collagen",   name: "Collagen Supplements",             note: "Infrared light naturally stimulates collagen — potentially reducing supplement needs.", flat: true }
+      { id: "collagen",   name: "Collagen Supplements",             note: "Infrared light naturally stimulates collagen \u2014 potentially reducing supplement needs.", flat: true }
     ]
   },
   {
     section: "Pain Relief",
-    icon: "🩹",
+    icon: "\uD83E\uDE79",
     items: [
       { id: "otcpain",    name: "OTC Pain Medications",                note: "Infrared heat provides drug-free relief for chronic aches and joint pain.", flat: true },
       { id: "rxanti",     name: "Prescription Anti-Inflammatory Copays", note: "Deep-penetrating heat reduces inflammation at the source.", flat: true },
@@ -387,14 +697,14 @@ var DATA = [
   },
   {
     section: "Wellness & Immunity",
-    icon: "🛡️",
+    icon: "\uD83D\uDEE1\uFE0F",
     items: [
       { id: "immune",     name: "Immune Support Supplements", note: "Regular sauna use has been shown to support immune function.", flat: true }
     ]
   },
   {
     section: "Sleep & Stress",
-    icon: "😴",
+    icon: "\uD83D\uDE34",
     items: [
       { id: "sleep",      name: "Sleep Aid Supplements",          note: "Infrared sauna before bed lowers core body temperature and improves sleep quality.", flat: true },
       { id: "medapp",     name: "Meditation App Subscriptions",   note: "A sauna session doubles as a daily mindfulness and relaxation ritual.", flat: true }
@@ -433,6 +743,12 @@ function fmt(n) {
   return "$" + n.toFixed(0);
 }
 
+function fmtCents(n) {
+  if (n < 1) return "$" + n.toFixed(2);
+  if (n < 10) return "$" + n.toFixed(2);
+  return "$" + n.toFixed(2);
+}
+
 function calculate() {
   var total = 0;
   DATA.forEach(function(sec) {
@@ -463,12 +779,60 @@ function calculate() {
     var months = Math.ceil(price / total);
     document.getElementById("resBreakeven").textContent = months + (months === 1 ? " month" : " months");
   } else {
-    document.getElementById("resBreakeven").textContent = "—";
+    document.getElementById("resBreakeven").textContent = "\u2014";
   }
 }
 
+/* ---- Cost Per Session Calculator (Tab 2) ---- */
+function updateTCO() {
+  var price = parseFloat(document.getElementById("tcoPurchasePrice").value) || 0;
+  var sessionsPerWeek = parseInt(document.getElementById("tcoSessions").value) || 4;
+  var monthlyElec = parseFloat(document.getElementById("tcoElectricity").value) || 0;
+
+  // Update slider label
+  document.getElementById("sessionsLabel").textContent = sessionsPerWeek + " session" + (sessionsPerWeek !== 1 ? "s" : "") + "/week";
+  var sessionsPerMonth = Math.round(sessionsPerWeek * 52 / 12);
+  document.getElementById("sessionsMonthly").textContent = "\u2248 " + sessionsPerMonth + " sessions/month";
+
+  if (price <= 0 || sessionsPerWeek <= 0) {
+    document.getElementById("tcoCps5").textContent = "\u2014";
+    document.getElementById("tcoCps10").textContent = "\u2014";
+    document.getElementById("tcoCps20").textContent = "\u2014";
+    document.getElementById("tcoCpd").textContent = "\u2014";
+    document.getElementById("tcoCompareYou").textContent = "\u2014";
+    return;
+  }
+
+  var sessionsPerYear = sessionsPerWeek * 52;
+  var annualElec = monthlyElec * 12;
+
+  // Total cost at each horizon = purchase price + (electricity * years)
+  var total5  = price + annualElec * 5;
+  var total10 = price + annualElec * 10;
+  var total20 = price + annualElec * 20;
+
+  var sessions5  = sessionsPerYear * 5;
+  var sessions10 = sessionsPerYear * 10;
+  var sessions20 = sessionsPerYear * 20;
+
+  var cps5  = total5  / sessions5;
+  var cps10 = total10 / sessions10;
+  var cps20 = total20 / sessions20;
+
+  // Cost per day (10-year horizon)
+  var cpd = total10 / (365 * 10);
+
+  document.getElementById("tcoCps5").textContent  = fmtCents(cps5);
+  document.getElementById("tcoCps10").textContent = fmtCents(cps10);
+  document.getElementById("tcoCps20").textContent = fmtCents(cps20);
+  document.getElementById("tcoCpd").textContent   = fmtCents(cpd);
+  document.getElementById("tcoCompareYou").textContent = fmtCents(cps10);
+}
+
+/* ---- Init ---- */
 buildUI();
 calculate();
+updateTCO();
 </script>
 </body>
 </html>
